@@ -23,6 +23,17 @@ The Go module path is still `github.com/cosmos/cosmos-db`, so consumers must use
 replace github.com/cosmos/cosmos-db => github.com/celestiaorg/cosmos-db v1.1.3-celestia.1
 ```
 
+### Branches
+
+The protocol team maintains these branches:
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Default branch. It follows upstream `main` and holds this fork's CI and repo settings. |
+| `release/v1.1.x` | Celestia releases (`v1.1.3-celestia.N`). It starts at upstream `v1.1.3` and holds the Celestia changes. celestia-app uses releases from this branch. |
+
+Open PRs for a Celestia release against `release/v1.1.x`. Open PRs for CI or repo settings against `main`. Other branches are not maintained.
+
 ### Releases
 
 Celestia releases come from `release/vX.Y.x` branches that start at an upstream tag. Tag them `vX.Y.Z-celestia.N`, where `vX.Y.Z` is the upstream base version and `N` counts up from 1.
