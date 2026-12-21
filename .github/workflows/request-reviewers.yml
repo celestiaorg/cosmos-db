@@ -4,10 +4,16 @@ name: request-reviewers
 # Drafts wait until they are marked ready for review.
 #
 # This workflow never checks out or runs PR code: it reads only the event
-# payload. pull_request_target gives fork PRs a token that can request
-# reviewers.
+# payload.
+#
+# It uses pull_request, not pull_request_target: GitHub blocks
+# pull_request_target on public repos by default. With pull_request, PRs from
+# forks and Dependabot get a read-only token, so the request fails with a
+# warning; CODEOWNERS still requests @celestiaorg/protocol on those PRs.
+# pull_request runs the copy of this file on the PR's base branch, so every
+# maintained branch (see README) needs it.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review]
 
 permissions: {}
@@ -24,7 +30,7 @@ jobs:
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           # Space-separated GitHub usernames.
-          REVIEWERS: rach-id rootulp
+          REVIEWERS: rach-id rootulp damiannolan
         with:
           script: |
             const pr = context.payload.pull_request;
